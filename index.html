@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NBA Player Performance</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- D3 library -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <h2>NBA Player Stats</h2>
+            <div>
+                <a href="#chart">Visualization</a>
+                <a href="documentation.html">Documentation</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="intro" id="overview">
+            <h1>NBA Player Performance</h1>
+            <p class="author">Created by Enrique Atchade</p>
+            <p>
+                Exploring how NBA players performed during
+                the 2023-2024 season.
+            </p>
+            <p class="question">
+                How are playing time, scoring, assists, and
+                rebounds connected?
+            </p>
+        </section>
+
+        <!-- Player information -->
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Players</h3>
+                <p id="totalPlayers">Loading...</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Average Points</h3>
+                <p id="averagePoints">Loading...</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Top Scorer</h3>
+                <p id="topScorer">Loading...</p>
+            </div>
+        </section>
+
+        <!-- Interactive chart -->
+        <section class="chart-section" id="chart">
+
+            <h2 id="chartTitle">Top 10 NBA Players by Points Per Game</h2>
+
+            <p>
+                Use the dropdowns to explore different player statistics.
+            </p>
+
+            <div class="controls">
+
+                <label for="metricSelect">Choose a statistic:</label>
+
+                <select id="metricSelect">
+                    <option value="PointsPerGame">Points Per Game</option>
+                    <option value="ReboundsPerGame">Rebounds Per Game</option>
+                    <option value="AssistsPerGame">Assists Per Game</option>
+                    <option value="ThreePointPct">Three-Point Percentage</option>
+                </select>
+
+                <label for="teamFilter">Choose a team:</label>
+
+                <select id="teamFilter">
+                    <option value="All">All Teams</option>
+                </select>
+
+            </div>
+
+            <div class="chart-container">
+                <svg id="playerChart"></svg>
+            </div>
+
+            <div id="tooltip" class="tooltip"></div>
+
+        </section>
+
+        <section class="about">
+            <h2>About This Project</h2>
+            <p>
+                This project uses NBA player statistics from the
+                2023-2024 season. The visualization was created
+                using D3.js to compare player performance.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>NBA Player Performance | N328 Final Project</p>
+    </footer>
+
+</body>
+</html>
